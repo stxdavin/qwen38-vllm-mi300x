@@ -1,4 +1,4 @@
-# vLLM on AMD MI300X: a silent ~6x decode cost from the default attention backend
+# Serving Qwen3.8-27B on AMD MI300X with vLLM: Benchmarks & Unit Economics
 
 Notes and unit-economics takeaways from serving **Qwen3.8-27B on an AMD Instinct MI300X via vLLM**.
 
