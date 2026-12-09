@@ -8,7 +8,7 @@ Full narrative write-up: **[Personal Notes from Serving Qwen3.8-27B on AMD MI300
 
 ## Summary
 
-From memory bandwidth (5.3 TB/s) and active bytes read per step (~65 GB at 100K context, ~70% efficiency), I estimated single-stream BF16 decode at **~57 tok/s** without speculative decoding. Observed decode fell **below 6 tok/s** with speculative decoding enabled, with no errors or warnings in the logs.
+Given the MI300X's memory speed (5.3 TB/s) and the ~65 GB read per pass at 100K context (~70% efficiency), we should see ~57 tokens/sec at BF16 with a single stream, before any speedup features. Observed speed dropped below 6 tokens/sec even with speculative decoding turned on, with no errors or warnings in the logs.
 
 The cause was vLLM's default attention backend selection on ROCm: `VLLM_ROCM_USE_AITER=1` enabled AITER for the vision encoder, but the language-model decoder silently selected `ROCM_ATTN` instead of `ROCM_AITER_FA`. Explicitly passing `--attention-backend ROCM_AITER_FA` resolved the slowdown:
 
